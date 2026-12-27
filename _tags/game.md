@@ -1,4 +1,4 @@
 ---
 layout: tags
-tag-name: web
+tag-name: game
 ---

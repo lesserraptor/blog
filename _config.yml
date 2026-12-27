@@ -6,9 +6,22 @@ collections:
     tags:
         output: true
         permalink: tags/:path/
+    links:
+        output: true
+        permalink: /links/:slug/
+    music:
+        output: true
+        permalink: /music/:slug/
+    bookmarks:
+        output: true
+        permalink: /bookmarks/:slug/
 
 plugins:
     - jekyll-paginate
+
+exclude:
+    - scripts
+    - plan.md
 
 paginate: 5
 #paginate_path: "/blog/page:num/"
@@ -18,3 +31,15 @@ defaults:
       path: "assets/images"
     values:
       image: true
+  - scope:
+      path: "_links"
+    values:
+      layout: link
+  - scope:
+      path: "_music"
+    values:
+      layout: music
+  - scope:
+      path: "_bookmarks"
+    values:
+      layout: bookmark

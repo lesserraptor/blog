@@ -1,15 +1,7 @@
 ---
-layout: page
+layout: default
 permalink: /songs/
-title: songs
 ---
 
-<div id="songs">
-{% for song in site.data.music %}
-    <div>
-        <h2>{{ song.artist }} - {{ song.song }}</h2>
-        <h4>{{ song.date }}</h4>
-        {{ song.embed }}
-    </div>
-{% endfor %}
-</div>
+<meta http-equiv="refresh" content="0; url={{ '/music/' | relative_url }}">
+<p>Music has moved to <a href="{{ '/music/' | relative_url }}">{{ '/music/' | relative_url }}</a>.</p>

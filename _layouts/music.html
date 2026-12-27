@@ -1,0 +1,32 @@
+---
+layout: default
+---
+<article class="post h-entry">
+
+  <header class="post-header">
+    <h1 class="post-title p-name">
+      {% if page.artist %}{{ page.artist | escape }} - {{ page.song | escape }}{% else %}{{ page.title | escape }}{% endif %}
+    </h1>
+    {% if page.date %}
+    <p class="post-meta">
+      <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}">
+        {{ page.date | date: "%b %-d, %Y" }}
+      </time>
+    </p>
+    {% endif %}
+  </header>
+
+  <div class="post-content e-content">
+    {{ content }}
+    {% if page.embed and page.embed != "" %}
+    <div class="music-embed">{{ page.embed }}</div>
+    {% endif %}
+    {% if page.link and page.link != "" %}
+    <p><a href="{{ page.link | escape }}">{{ page.link | escape }}</a></p>
+    {% endif %}
+    {% if page.tags and page.tags.size > 0 %}
+    <p class="post-meta">tags: {{ page.tags | join: ", " }}</p>
+    {% endif %}
+  </div>
+
+</article>

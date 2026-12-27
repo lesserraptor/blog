@@ -1,3 +1,4 @@
 _site/
+_bookmarks/*.md
 *.swp
 Gemfile.lock

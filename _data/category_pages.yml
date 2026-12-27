@@ -1,0 +1,50 @@
+# pinned_tags: tags for curated links shown in the left sidebar (from _links)
+# post_tags: tags for post entries shown in the right feed (from _posts, _bookmarks, _music)
+
+- title: guitar players
+  slug: guitar-players
+  pinned_tags: [guitar-players]
+  post_tags: [guitar-players]
+  sort_by: title
+  sort_order: asc
+
+- title: android apps
+  slug: android-apps
+  pinned_tags: [android-apps]
+  post_tags: [android]
+  sort_by: title
+  sort_order: asc
+
+- title: pc
+  slug: pc
+  pinned_tags: [pc]
+  post_tags: [pc]
+  sort_by: title
+  sort_order: asc
+
+- title: websites
+  slug: websites
+  pinned_tags: [websites]
+  post_tags: [websites]
+  sort_by: title
+  sort_order: asc
+
+- title: bookmarks
+  slug: bookmarks
+  post_tags: [bookmark]
+  tag_nav: true
+  tag_nav_exclude: [bookmark]
+  sort_by: date
+  sort_order: desc
+
+- title: music
+  slug: music
+  post_tags: [music]
+  sort_by: date
+  sort_order: desc
+
+- title: recipes
+  slug: recipes
+  post_tags: [recipe]
+  sort_by: date
+  sort_order: desc

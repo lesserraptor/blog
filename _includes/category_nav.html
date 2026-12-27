@@ -1,0 +1,6 @@
+<p>categories:</p>
+<ul>
+{% for category in site.data.category_pages %}
+    <li><a href="{{ '/' | append: category.slug | append: '/' | relative_url }}">{{ category.title | escape }}</a></li>
+{% endfor %}
+</ul>

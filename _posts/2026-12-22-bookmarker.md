@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "bookmarker"
-tags: tool, bookmarks
+tags: tool bookmarks
 ---
 i was looking at [pinboard.in](https://pinboard.in/) again. i remember when it was < $20 for a lifetime membership... i sort of wish i had jumped on it back then. i really miss delicious, and this thing is essentially exactly the same as delicious. 
 

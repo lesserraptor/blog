@@ -157,9 +157,27 @@ pre > code {
   width: 30%;
   float: left;
 }
+#links ul {
+  list-style: none;
+  margin-left: 0;
+}
 .home {
   width: 70%;
   float: right;
+}
+.category-feed-full {
+  width: 100%;
+  float: none;
+}
+.category-pinned-links,
+.category-list {
+  list-style: none;
+  margin-left: 0;
+}
+.category-external-link {
+  font-size: 14px;
+  margin: 4px 0 8px;
+  word-break: break-word;
 }
 
 p + ul {

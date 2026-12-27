@@ -1,0 +1,65 @@
+#!/usr/bin/env ruby
+require "date"
+require "fileutils"
+require "optparse"
+require "time"
+require_relative "lib/bookmarks_repo"
+require_relative "lib/front_matter"
+
+options = {
+  date: (Time.now.utc.to_date - 1).iso8601,
+  posts_dir: "_posts",
+  source: nil,
+  repo: BookmarksRepo::DEFAULT_REPO,
+}
+
+OptionParser.new do |opts|
+  opts.banner = "Usage: ruby scripts/daily_links.rb [options]"
+  opts.on("--date YYYY-MM-DD", "Date to aggregate (default: yesterday UTC)") { |v| options[:date] = v }
+  opts.on("--posts-dir DIR", "Posts directory (default: _posts)") { |v| options[:posts_dir] = v }
+  opts.on("--source DIR", "Local bookmarks repo checkout") { |v| options[:source] = v }
+  opts.on("--repo URL", "Bookmarks git repo") { |v| options[:repo] = v }
+end.parse!
+
+target_date = Date.iso8601(options[:date])
+
+BookmarksRepo.with_records(source: options[:source], repo: options[:repo]) do |records|
+  day_records = records.select do |record|
+    Time.iso8601(record.fetch("created_at")).utc.to_date == target_date
+  end.sort_by { |record| record.fetch("created_at") }
+
+  if day_records.empty?
+    puts "No bookmarks found for #{target_date}"
+    exit 0
+  end
+
+  FileUtils.mkdir_p(options[:posts_dir])
+  filename = File.join(options[:posts_dir], "#{target_date.iso8601}-links.md")
+
+  lines = day_records.map do |record|
+    title = record.fetch("title").to_s
+                         .gsub("\\", "\\\\")
+                         .gsub("[", "\\[")
+                         .gsub("]", "\\]")
+    url = record.fetch("url")
+    line = "- [#{title}](<#{url}>)"
+
+    note = record["note"].to_s.strip
+    line += "\n  - #{note.gsub(/\n+/, "\n    ")}" unless note.empty?
+
+    tags = Array(record["tags"]).map(&:to_s)
+    line += "\n  - tags: #{tags.map { |tag| "`#{tag}`" }.join(', ')}" unless tags.empty?
+
+    line
+  end
+
+  front_matter = {
+    "layout" => "post",
+    "title" => "links for #{target_date.iso8601}",
+    "date" => target_date.iso8601,
+    "tags" => ["links"],
+  }
+
+  File.write(filename, FrontMatter.render(front_matter, lines.join("\n") + "\n"))
+  puts "Wrote #{filename} with #{day_records.length} bookmarks"
+end

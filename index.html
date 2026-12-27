@@ -4,6 +4,7 @@ title: home
 ---
 <div class="links_collection">
     <div id="links">
+        {% include category_nav.html %}
         <p>post tags:</p>
         <ul>
             {% assign tags = site.posts | all_tags %}
@@ -11,30 +12,6 @@ title: home
                 {% assign tag_slug = tag['name'] | slugify: "raw" %}
                 <li><a href="{{ site.baseurl | append: "/tags/" | append: tag['name'] }}">{{ tag['name'] }} ({{ tag['count'] }})</a></li>
             {% endfor %}
-        </ul>
-        <p>android software i like:</p>
-        <ul>
-        {% for link in site.data.links.android_apps %}
-            <li><a href="{{ link.link }}">{{ link.name }}</a></li>
-        {% endfor %}
-        </ul>
-        <p>pc software i like:</p>
-        <ul>
-        {% for link in site.data.links.pc %}
-            <li><a href="{{ link.link }}">{{ link.name }}</a></li>
-        {% endfor %}
-        </ul>
-        <p>websites i like:</p>
-        <ul>
-        {% for link in site.data.links.websites %}
-            <li><a href="{{ link.link }}">{{ link.name }}</a></li>
-        {% endfor %}
-        </ul>
-        <p>guitar players i like:</p>
-        <ul>
-        {% for link in site.data.links.guitar_players %}
-            <li><a href="{{ link.link }}">{{ link.name }}</a></li>
-        {% endfor %}
         </ul>
     </div>
 </div>
