@@ -21,6 +21,9 @@ layout: default
     {% if page.embed and page.embed != "" %}
     <div class="music-embed">{{ page.embed }}</div>
     {% endif %}
+    {% if page.note and page.note != "" %}
+    <div class="bookmark-note">{{ page.note | markdownify }}</div>
+    {% endif %}
     {% if page.link and page.link != "" %}
     <p><a href="{{ page.link | escape }}">{{ page.link | escape }}</a></p>
     {% endif %}

@@ -1,4 +1,5 @@
 _site/
 _bookmarks/*.md
+_music_bookmarks/*.md
 *.swp
 Gemfile.lock

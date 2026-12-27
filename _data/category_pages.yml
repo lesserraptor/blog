@@ -36,6 +36,7 @@
   tag_nav_exclude: [bookmark]
   sort_by: date
   sort_order: desc
+  rss_url: https://lesserraptor.github.io/bookmarks/feed.xml
 
 - title: music
   slug: music

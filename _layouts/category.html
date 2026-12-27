@@ -58,4 +58,10 @@ layout: default
   {% else %}
   <p>No posts tagged {{ page.post_tags | join: ", " }} yet.</p>
   {% endif %}
+
+  {% include pagination.html %}
+
+  {% if page.rss_url and page.rss_url != "" %}
+  <p class="rss-subscribe">subscribe <a href="{{ page.rss_url }}">via RSS</a></p>
+  {% endif %}
 </div>

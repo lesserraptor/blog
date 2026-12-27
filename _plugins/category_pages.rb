@@ -1,4 +1,5 @@
 require "time"
+require_relative "pagination"
 
 module CategoryPages
   class Generator < Jekyll::Generator
@@ -24,26 +25,54 @@ module CategoryPages
         pinned_items = sort_entries(pinned_items, sort_by, sort_order)
 
         post_tags = Array(config["post_tags"]).map(&:to_s)
-        post_items = post_entries.select { |entry| tags_match?(entry["tags"], post_tags) }
+        post_items = post_entries.select do |entry|
+          next false unless tags_match?(entry["tags"], post_tags)
+          next false if post_tags.include?("music") && entry["type"] == "bookmarks" && entry["music_video"]
+
+          true
+        end
         post_sort_by = (config["post_sort_by"] || "date").to_s
         post_sort_order = (config["post_sort_order"] || (post_sort_by == "date" ? "desc" : "asc")).to_s
         post_items = sort_entries(post_items, post_sort_by, post_sort_order)
 
         tag_nav = config["tag_nav"] ? build_tag_nav(post_items, config, slug) : []
-        site.pages << CategoryPage.new(
-          site, config, pinned_tags, pinned_items, post_tags, post_items,
-          tag_nav: tag_nav
-        )
+        per_page = site.config["paginate"] || 5
+        base_url = config["permalink"] || "/#{slug}/"
+
+        pages = CategoryPagination.paginate(post_items, per_page)
+        pages.each_with_index do |page_items, index|
+          page_number = index + 1
+          pager = CategoryPagination.pager(page_number, pages.length, base_url)
+          page_url = CategoryPagination.page_url(base_url, page_number)
+          site.pages << CategoryPage.new(
+            site, config, pinned_tags, pinned_items, post_tags, page_items,
+            tag_nav: tag_nav,
+            title: page_number == 1 ? :default : nil,
+            permalink: page_url,
+            pager: pager,
+            rss_url: config["rss_url"]
+          )
+        end
 
         tag_nav.each do |tag_entry|
           tag = tag_entry["name"]
           tagged_items = post_items.select { |entry| entry["tags"].include?(tag) }
-          site.pages << CategoryPage.new(
-            site, config, pinned_tags, pinned_items, [tag], tagged_items,
-            tag_nav: tag_nav,
-            title: nil,
-            permalink: tag_entry["url"]
-          )
+          tag_base_url = tag_entry["url"]
+          tag_pages = CategoryPagination.paginate(tagged_items, per_page)
+
+          tag_pages.each_with_index do |page_items, index|
+            page_number = index + 1
+            pager = CategoryPagination.pager(page_number, tag_pages.length, tag_base_url)
+            page_url = CategoryPagination.page_url(tag_base_url, page_number)
+            site.pages << CategoryPage.new(
+              site, config, pinned_tags, pinned_items, [tag], page_items,
+              tag_nav: tag_nav,
+              title: nil,
+              permalink: page_url,
+              pager: pager,
+              rss_url: config["rss_url"]
+            )
+          end
         end
       end
     end
@@ -85,6 +114,7 @@ module CategoryPages
         "summary" => summary,
         "kind" => label == "links" ? "pinned_link" : "post",
         "type" => label,
+        "music_video" => data["music_video"] == true,
       }
     end
 
@@ -155,7 +185,7 @@ module CategoryPages
   end
 
   class CategoryPage < Jekyll::PageWithoutAFile
-    def initialize(site, config, pinned_tags, pinned_items, post_tags, post_items, tag_nav: [], title: :default, permalink: nil)
+    def initialize(site, config, pinned_tags, pinned_items, post_tags, post_items, tag_nav: [], title: :default, permalink: nil, pager: nil, rss_url: nil)
       slug = config["slug"].to_s
       page_name = if permalink
                     permalink.sub(%r{\A/}, "").gsub(%r{/}, "-").gsub(%r{-+\z}, "") + ".html"
@@ -171,6 +201,8 @@ module CategoryPages
         "pinned_items" => pinned_items,
         "post_items" => post_items,
         "tag_nav" => tag_nav,
+        "pagination" => pager,
+        "rss_url" => rss_url,
         "permalink" => permalink || config["permalink"] || "/#{slug}/",
       }
       if title == :default

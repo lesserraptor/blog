@@ -1,4 +1,5 @@
 require "time"
+require_relative "pagination"
 
 module TaggedEntries
   class Generator < Jekyll::Generator
@@ -15,14 +16,41 @@ module TaggedEntries
         end
       end
 
-      site.data["tag_entries"] = entries_by_tag.transform_values do |entries|
+      sorted_entries = entries_by_tag.transform_values do |entries|
         entries.sort_by { |entry| entry["date_sort"] }.reverse.map do |entry|
           entry.reject { |key, _| key == "date_sort" }
         end
       end
+      site.data["tag_entries"] = sorted_entries
+      paginate_tag_pages(site, sorted_entries)
     end
 
     private
+
+    def paginate_tag_pages(site, entries_by_tag)
+      tags_collection = site.collections["tags"]
+      return unless tags_collection
+
+      per_page = site.config["paginate"] || 5
+      tags_collection.docs.each do |tag_doc|
+        tag_name = tag_doc.data["tag-name"] || tag_doc.basename_without_ext
+        entries = entries_by_tag[tag_name] || []
+        base_url = tag_doc.url
+        pages = CategoryPagination.paginate(entries, per_page)
+
+        pages.each_with_index do |page_entries, index|
+          page_number = index + 1
+          pager = CategoryPagination.pager(page_number, pages.length, base_url)
+          if page_number == 1
+            tag_doc.data["tagged_entries"] = page_entries
+            tag_doc.data["pagination"] = pager
+          else
+            permalink = CategoryPagination.page_url(base_url, page_number)
+            site.pages << TagPage.new(site, tag_name, page_entries, pager, permalink)
+          end
+        end
+      end
+    end
 
     def taggable_docs(site)
       docs = []
@@ -72,6 +100,21 @@ module TaggedEntries
       Time.parse(value.to_s)
     rescue ArgumentError
       nil
+    end
+  end
+
+  class TagPage < Jekyll::PageWithoutAFile
+    def initialize(site, tag_name, entries, pager, permalink)
+      page_name = permalink.sub(%r{\A/}, "").gsub(%r{/}, "-").gsub(%r{-+\z}, "") + ".html"
+      super(site, site.source, "", page_name)
+      self.data = {
+        "layout" => "tags",
+        "tag-name" => tag_name,
+        "tagged_entries" => entries,
+        "pagination" => pager,
+        "permalink" => permalink,
+      }
+      self.content = ""
     end
   end
 end

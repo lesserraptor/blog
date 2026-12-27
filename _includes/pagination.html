@@ -1,0 +1,11 @@
+{% if page.pagination and page.pagination.total_pages > 1 %}
+<div class="pagination" align="center">
+  {% if page.pagination.previous_page_path %}
+  [<a href="{{ page.pagination.previous_page_path | relative_url }}" class="previous">Previous</a>]
+  {% endif %}
+  <span class="page_number">Page: {{ page.pagination.page }} of {{ page.pagination.total_pages }}</span>
+  {% if page.pagination.next_page_path %}
+  [<a href="{{ page.pagination.next_page_path | relative_url }}" class="next">Next</a>]
+  {% endif %}
+</div>
+{% endif %}

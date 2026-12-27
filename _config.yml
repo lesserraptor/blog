@@ -12,6 +12,9 @@ collections:
     music:
         output: true
         permalink: /music/:slug/
+    music_bookmarks:
+        output: true
+        permalink: /music/:slug/
     bookmarks:
         output: true
         permalink: /bookmarks/:slug/
@@ -37,6 +40,10 @@ defaults:
       layout: link
   - scope:
       path: "_music"
+    values:
+      layout: music
+  - scope:
+      path: "_music_bookmarks"
     values:
       layout: music
   - scope:

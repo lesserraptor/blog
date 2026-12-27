@@ -6,7 +6,7 @@ layout: default
 <h1>Articles tagged with "{{ page.tag-name }}"</h1>
 <ul style='padding-top: 16px;' class="post-list">
 
-{% assign tagged_entries = site.data.tag_entries[page.tag-name] %}
+{% assign tagged_entries = page.tagged_entries %}
 {% for entry in tagged_entries %}
     <li>
         {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
@@ -25,5 +25,7 @@ layout: default
     </li>
 {% endfor %}
 </ul>
+
+{% include pagination.html %}
 
 </div>

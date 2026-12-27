@@ -1,0 +1,11 @@
+# Optional overrides for music entries generated from bookmarked YouTube videos.
+# Match an entry by its YouTube video ID (the v= value in the URL).
+#
+# Example:
+# - video_id: ZUfAUd3StjM
+#   artist: Nothing But Thieves
+#   song: Baby Kool (Evelyn)
+#   title: Nothing But Thieves - Baby Kool (Evelyn)
+#   note: love the chorus on this, it goes hard
+#   hidden: true
+[]
