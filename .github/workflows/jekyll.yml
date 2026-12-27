@@ -64,6 +64,8 @@ jobs:
             git commit -m "Add daily links post"
             git push
           fi
+      - name: Fetch webmentions
+        run: bundle exec ruby scripts/fetch_webmentions.rb
       - name: Build with Jekyll
         # Outputs to the './_site' directory by default
         run: bundle exec jekyll build

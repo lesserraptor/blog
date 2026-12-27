@@ -1,6 +1,14 @@
-url: "" # the base hostname & protocol for your site, e.g. http://example.com
+url: "https://lesser-raptor.neocities.org" # the base hostname & protocol for your site
 baseurl: "" # the subpath of your site, e.g. /blog
 title: "a collection of thoughts" # the name of your site, e.g. ACME Corp.
+author:
+    name: lesserraptor
+    uri: "https://lesser-raptor.neocities.org/"
+    profiles:
+        - label: GitHub
+          url: "https://github.com/lesserraptor"
+# Webmention.io endpoint for receiving mentions on this domain.
+webmention_endpoint: "https://webmention.io/lesser-raptor.neocities.org/webmention"
 
 collections:
     tags:
@@ -21,6 +29,7 @@ collections:
 
 plugins:
     - jekyll-paginate
+    - jekyll-feed
 
 exclude:
     - scripts

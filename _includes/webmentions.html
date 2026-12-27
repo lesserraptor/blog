@@ -1,0 +1,106 @@
+{% assign page_url = page.url | absolute_url %}
+{% assign mentions = site.data.webmentions[page_url] %}
+{% if mentions and mentions.size > 0 %}
+{% assign likes = mentions | where: "property", "like-of" %}
+{% assign reposts = mentions | where: "property", "repost-of" %}
+{% assign bookmarks = mentions | where: "property", "bookmark-of" %}
+{% assign replies = mentions | where_exp: "mention", "mention.property == 'in-reply-to' or mention.property == 'mention-of'" %}
+<section class="webmentions" aria-labelledby="webmentions-heading">
+  <h2 id="webmentions-heading" class="webmentions-title">Webmentions</h2>
+
+  {% if likes.size > 0 %}
+  <div class="webmention-group">
+    <h3>Liked by</h3>
+    <ul class="webmention-facepile">
+      {% for mention in likes %}
+      <li>
+        <a href="{{ mention.source | escape }}" rel="nofollow ugc noopener">
+          {% if mention.author_photo and mention.author_photo != "" %}
+          <img src="{{ mention.author_photo | escape }}" alt="" loading="lazy" width="24" height="24">
+          {% else %}
+          <span class="webmention-avatar-placeholder" aria-hidden="true">{{ mention.author_name | default: "?" | strip | slice: 0, 1 | upcase | escape }}</span>
+          {% endif %}
+          <span>{{ mention.author_name | default: "Someone" | escape }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  {% if reposts.size > 0 %}
+  <div class="webmention-group">
+    <h3>Reposted by</h3>
+    <ul class="webmention-facepile">
+      {% for mention in reposts %}
+      <li>
+        <a href="{{ mention.source | escape }}" rel="nofollow ugc noopener">
+          {% if mention.author_photo and mention.author_photo != "" %}
+          <img src="{{ mention.author_photo | escape }}" alt="" loading="lazy" width="24" height="24">
+          {% else %}
+          <span class="webmention-avatar-placeholder" aria-hidden="true">{{ mention.author_name | default: "?" | strip | slice: 0, 1 | upcase | escape }}</span>
+          {% endif %}
+          <span>{{ mention.author_name | default: "Someone" | escape }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  {% if bookmarks.size > 0 %}
+  <div class="webmention-group">
+    <h3>Bookmarked by</h3>
+    <ul class="webmention-facepile">
+      {% for mention in bookmarks %}
+      <li>
+        <a href="{{ mention.source | escape }}" rel="nofollow ugc noopener">
+          {% if mention.author_photo and mention.author_photo != "" %}
+          <img src="{{ mention.author_photo | escape }}" alt="" loading="lazy" width="24" height="24">
+          {% else %}
+          <span class="webmention-avatar-placeholder" aria-hidden="true">{{ mention.author_name | default: "?" | strip | slice: 0, 1 | upcase | escape }}</span>
+          {% endif %}
+          <span>{{ mention.author_name | default: "Someone" | escape }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  {% if replies.size > 0 %}
+  <div class="webmention-group">
+    <h3>Replies and mentions</h3>
+    <ol class="webmention-replies">
+      {% for mention in replies %}
+      <li class="webmention-reply">
+        {% if mention.author_photo and mention.author_photo != "" %}
+        <img class="webmention-avatar" src="{{ mention.author_photo | escape }}" alt="" loading="lazy" width="36" height="36">
+        {% else %}
+        <span class="webmention-avatar webmention-avatar-placeholder" aria-hidden="true">{{ mention.author_name | default: "?" | strip | slice: 0, 1 | upcase | escape }}</span>
+        {% endif %}
+        <div class="webmention-reply-body">
+          <p class="webmention-reply-meta">
+            {% if mention.author_url and mention.author_url != "" %}
+            <a href="{{ mention.author_url | escape }}" rel="nofollow ugc noopener">{{ mention.author_name | default: "Someone" | escape }}</a>
+            {% else %}
+            <span>{{ mention.author_name | default: "Someone" | escape }}</span>
+            {% endif %}
+            {% if mention.published and mention.published != "" %}
+            <time datetime="{{ mention.published | escape }}">{{ mention.published | date: "%b %-d, %Y" }}</time>
+            {% endif %}
+            {% if mention.source and mention.source != "" %}
+            <a class="webmention-source" href="{{ mention.source | escape }}" rel="nofollow ugc noopener">source</a>
+            {% endif %}
+          </p>
+          {% if mention.content and mention.content != "" %}
+          <p class="webmention-reply-content">{{ mention.content | escape | newline_to_br }}</p>
+          {% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+  {% endif %}
+</section>
+{% endif %}

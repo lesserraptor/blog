@@ -10,8 +10,10 @@ layout: default
         {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
         {{ page.date | date: date_format }}
       </time>
-      {%- if page.author -%}
-        • <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span class="p-author h-card" itemprop="name">{{ page.author }}</span></span>
+      {%- if site.author and site.author.name -%}
+        • <span class="p-author h-card" itemprop="author" itemscope itemtype="http://schema.org/Person"><a class="p-name u-url" href="{{ "/" | absolute_url }}" itemprop="url" rel="author"><span itemprop="name">{{ site.author.name | escape }}</span></a></span>
+      {%- elsif page.author -%}
+        • <span class="p-author h-card" itemprop="author" itemscope itemtype="http://schema.org/Person"><span class="p-name" itemprop="name">{{ page.author | escape }}</span></span>
       {%- endif -%}</p>
   </header>
 
@@ -23,6 +25,7 @@ layout: default
     {%- include disqus_comments.html -%}
   {%- endif -%}
 
-  <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
+  <a class="u-url" href="{{ page.url | absolute_url }}" hidden></a>
 </article>
 
+{% include webmentions.html %}

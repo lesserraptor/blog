@@ -698,3 +698,119 @@ table td {
 }
 
 /*# sourceMappingURL=main.css.map */
+
+/**
+ * Site footer identity
+ */
+.site-footer .wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  font-size: 15px;
+}
+.site-footer .author-profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  list-style: none;
+}
+
+/**
+ * Webmentions
+ */
+.webmentions {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid #3e5f44;
+}
+.webmentions-title {
+  font-size: 26px;
+  margin-bottom: 16px;
+}
+.webmention-group {
+  margin-bottom: 18px;
+}
+.webmention-group h3 {
+  font-size: 15px;
+  margin-bottom: 8px;
+  color: #3e5f44;
+}
+.webmention-facepile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  list-style: none;
+}
+.webmention-facepile a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px 3px 4px;
+  border: 1px solid #3e5f44;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+  font-size: 14px;
+  line-height: 1.2;
+}
+.webmention-facepile img,
+.webmention-avatar-placeholder {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.webmention-facepile img,
+.webmention-avatar {
+  object-fit: cover;
+}
+.webmention-avatar-placeholder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #3e5f44;
+  color: #D5F5D9;
+  font-size: 12px;
+  line-height: 1;
+}
+.webmention-replies {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  list-style: none;
+}
+.webmention-reply {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.webmention-reply .webmention-avatar {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+.webmention-reply-body {
+  flex: 1;
+  min-width: 0;
+}
+.webmention-reply-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-bottom: 2px;
+  font-size: 14px;
+  color: #687a6a;
+}
+.webmention-reply-meta a {
+  font-weight: 500;
+}
+.webmention-source {
+  font-size: 13px;
+}
+.webmention-reply-content {
+  margin-bottom: 0;
+  overflow-wrap: anywhere;
+}

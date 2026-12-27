@@ -1,0 +1,4 @@
+# Cached public Webmentions for the site.
+# Refreshed before each build by scripts/fetch_webmentions.rb.
+---
+{}
