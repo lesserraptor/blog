@@ -17,7 +17,7 @@ on:
 
   # Daily rebuild + daily links post
   schedule:
-    - cron: "15 6 * * *"
+    - cron: "0 8 * * *"
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
