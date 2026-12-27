@@ -1,0 +1,214 @@
+# Outgoing Webmention delivery state.
+# Maintained by scripts/send_webmentions.rb.
+# status: seeded (present before auto-send), sent, no_endpoint, rejected, or failed (retried later)
+---
+https://lesser-raptor.neocities.org/2025/11/08/android-tv.html:
+  https://github.com/yuliskov/SmartTube/releases:
+    status: seeded
+  https://gitlab.com/flauncher/flauncher:
+    status: seeded
+  https://www.xda-developers.com/install-adb-windows-macos-linux/:
+    status: seeded
+https://lesser-raptor.neocities.org/2025/11/09/seo_changed_web.html:
+  https://www.google.com/search?q=bicycle:
+    status: seeded
+  https://www.google.com/search?q=site%253Aneocities.org+bicycle:
+    status: seeded
+https://lesser-raptor.neocities.org/2025/11/12/git_reminder.html:
+  https://dev.to/taujor/how-to-set-up-ssh-for-github-on-linux-a-step-by-step-guide-1jmh:
+    status: seeded
+https://lesser-raptor.neocities.org/2025/11/13/github_neocities.html:
+  https://github.com/:
+    status: seeded
+  https://jekyllrb.com/:
+    status: seeded
+  https://neocities.org:
+    status: seeded
+https://lesser-raptor.neocities.org/2025/11/14/levels_of_wealth.html:
+  https://ofdollarsanddata.com/climbing-the-wealth-ladder/:
+    status: seeded
+  https://www.reddit.com/r/ChubbyFIRE/:
+    status: seeded
+https://lesser-raptor.neocities.org/2025/11/17/movie_realness.html:
+  https://github.com/yuliskov/smarttube:
+    status: seeded
+https://lesser-raptor.neocities.org/2025/11/18/ublock.html:
+  https://github.com/gorhill/uBlock:
+    status: seeded
+  https://librewolf.net/:
+    status: seeded
+  https://www.firefox.com:
+    status: seeded
+https://lesser-raptor.neocities.org/2025/11/19/first_jekyll_snag.html:
+  https://jekyllrb.com/docs/pagination/:
+    status: seeded
+https://lesser-raptor.neocities.org/2025/11/25/jekyll_pagination.html:
+  https://jekyllrb.com/docs/pagination/:
+    status: seeded
+https://lesser-raptor.neocities.org/2025/11/26/zwift_wine.html:
+  https://github.com/netbrain/zwift:
+    status: seeded
+  https://github.com/netbrain/zwift/issues/188:
+    status: seeded
+  https://www.zwift.com/:
+    status: seeded
+https://lesser-raptor.neocities.org/2025/11/28/mtga_economy.html:
+  https://mtgazone.com/daily-quests/:
+    status: seeded
+  https://mtgazone.com/daily-wins/:
+    status: seeded
+  https://www.reddit.com/user/HamBoneRaces/:
+    status: seeded
+https://lesser-raptor.neocities.org/2025/11/29/pi_trouble.html:
+  https://moodeaudio.org/:
+    status: seeded
+  https://pi-hole.net/:
+    status: seeded
+  ? https://www.amazon.com/CanaKit-Raspberry-4GB-Starter-Kit/dp/B07V5JTMV9?crid=2P2U0AIFUG1HA&dib=eyJ2IjoiMSJ9.Xksc4QMnpl0XTxlxg-mR1u1Q8FxhT5CyPuv79OaTx_c7OhNUVhAJrmDv2F07sZvH077QTkH0Ojg5gRlPdjc5hyEUENsE9_nTXl7esUmuORq0qFKQIxSiVyWNw2vZ9Hhyrh2zQ_xpZRqSgQGvLJyXAUgy0IIft1pdH_QOqcQof-dPLUFs58jzZH5kptScc1r-rktHOI0BRLPu0qBqm5rckjLE_fQBXS7HkbOVhQGWLG0.zCkWbKsCSaOWfXs7k164R75Q_qn7ET-ohMpt3yPQ-CU&dib_tag=se&keywords=raspberry%2Bpi%2B4%2B4gb%2Bcanakit&qid=1764474647&sprefix=raspberry%2Bpi%2B4%2B4gb%2Bcanaki%2Caps%2C127&sr=8-1&th=1
+  : status: seeded
+  ? https://www.amazon.com/CanaKit-Raspberry-Zero-Basic-Official/dp/B0CT1Y3CQJ?crid=2SGW3740G0TBO&dib=eyJ2IjoiMSJ9.t-BTW30Tluhki6lWlHIi2hsI9RqlbxfT86ilD5P__ArpY81-d2cnwqfPDVuPX34cFFDgTmPUp_FeHJ2JSPnlQN0MhvtLsWjXG4WzsLjP23kG6RD2z3LTEY9D47JS0IMo75OSPstRBuNDDIvHSO8na4l3-qWG6yv-BIEdGacgG2bgl0zWNBUFvRR23K7RLfXGQz4FZv0pKQyD4HODbFb3h6lRxyfybrWgd4nfQJys5e0.pTS8ShP71YDI2_FNpWBJvK5ABYXyTg7VLxDhm22DkQc&dib_tag=se&keywords=raspberry+pi+zero+2+w&qid=1764474510&sprefix=raspberry+pi+zero%2Caps%2C120&sr=8-9
+  : status: seeded
+  https://www.weqx.com/:
+    status: seeded
+https://lesser-raptor.neocities.org/2025/11/30/pixel_art_generator.html:
+  https://perchance.org/ai-pixel-art-generator:
+    status: seeded
+https://lesser-raptor.neocities.org/2025/12/02/personal_brand.html:
+  https://www.youtube.com/@Ashlizzlle:
+    status: seeded
+  https://www.youtube.com/@PrestonYT:
+    status: seeded
+  https://www.youtube.com/@SugarStar:
+    status: seeded
+  https://www.youtube.com/@Sylverkit77:
+    status: seeded
+  https://www.youtube.com/@thegoldenkobefamily:
+    status: seeded
+https://lesser-raptor.neocities.org/2025/12/03/spirit_of_internet.html:
+  https://frontporchforum.com/:
+    status: seeded
+  https://neocities.org/:
+    status: seeded
+  https://pinboard.in/:
+    status: seeded
+  https://www.craigslist.org/:
+    status: seeded
+  https://www.reddit.com/:
+    status: seeded
+  https://www.weqx.com/:
+    status: seeded
+  https://www.wikipedia.org/:
+    status: seeded
+https://lesser-raptor.neocities.org/2025/12/06/best_alp_time.html:
+  https://zwiftinsider.com/segment/alpe-du-zwift/:
+    status: seeded
+https://lesser-raptor.neocities.org/2025/12/07/nordic_winter_blues.html:
+  https://apnews.com/article/be-well-seasonal-affective-disorder-light-therapy-3a80cf76d63d80b4b7d0f84e7b67556a:
+    status: seeded
+https://lesser-raptor.neocities.org/2025/12/08/stay_or_go.html:
+  https://www.youtube.com/watch?v=Om58xSj9bcc:
+    status: seeded
+https://lesser-raptor.neocities.org/2025/12/10/best_bands.html:
+  https://www.youtube.com/@PorcupineTreeOfficial:
+    status: seeded
+  https://www.youtube.com/@TheJellyJam:
+    status: seeded
+  https://www.youtube.com/@vanmorrisonofficial:
+    status: seeded
+  https://www.youtube.com/@weezer:
+    status: seeded
+  https://www.youtube.com/channel/UC1wUo-29zS7m_Jp-U_xYcFQ:
+    status: seeded
+  https://www.youtube.com/channel/UC69yJGpLNIMk6_ECLwxBZwA:
+    status: seeded
+  https://www.youtube.com/channel/UCAoag2wc7l_-xwdcawLcSqw:
+    status: seeded
+  https://www.youtube.com/channel/UCIGUxclNuD0gRJJZ_CQm-Ww:
+    status: seeded
+  https://www.youtube.com/channel/UCnGcjQlLO8x7jsfw3r6U9ww:
+    status: seeded
+  https://www.youtube.com/channel/UCqC_GY2ZiENFz2pwL0cSfAw:
+    status: seeded
+  https://www.youtube.com/channel/UCuYzxeEUIoURBGtZyfZ1fBg:
+    status: seeded
+https://lesser-raptor.neocities.org/2025/12/11/weqx.html:
+  http://crystalout.surfernetwork.com:8001/WEQX_MP3:
+    status: seeded
+  https://stream.surfernetwork.com/cc6a319f460vv:
+    status: seeded
+  https://www.weqx.com/:
+    status: seeded
+https://lesser-raptor.neocities.org/2025/12/14/shows_to_watch.html:
+  https://www.amazon.com/Fallout-Season-1/dp/B0CN4GGGQ2:
+    status: seeded
+  https://www.netflix.com/title/81144203:
+    status: seeded
+  https://www.netflix.com/title/81435684:
+    status: seeded
+https://lesser-raptor.neocities.org/2025/12/25/llm_patches_code.html:
+  https://github.com/AngellusMortis/sxm-player:
+    status: seeded
+  https://moodeaudio.org/:
+    status: seeded
+  https://www.weqx.com/:
+    status: seeded
+https://lesser-raptor.neocities.org/2026/01/03/stranger_things_finale.html:
+  https://www.forbes.com/sites/erikkain/2026/01/03/stranger-things-series-finale-crushing-disappointment/:
+    status: seeded
+https://lesser-raptor.neocities.org/2026/01/25/music_transcription.html:
+  https://demucs.danielfrg.com/docs/:
+    status: seeded
+  https://github.com/spotify/basic-pitch:
+    status: seeded
+https://lesser-raptor.neocities.org/2026/04/26/railroads_are_biggest.html:
+  https://theonion.com/july-21-1969-1819587599/:
+    status: seeded
+  https://x.com/paulg/status/2045120274551423142/photo/1:
+    status: seeded
+https://lesser-raptor.neocities.org/2026/05/01/opencode.html:
+  https://opencode.ai/:
+    status: seeded
+  https://opencode.ai/docs/go/:
+    status: seeded
+  https://opencode.ai/go:
+    status: seeded
+https://lesser-raptor.neocities.org/2026/05/16/opencode_redux.html:
+  https://api.arcade.academy/en/stable/:
+    status: seeded
+  https://github.com/fmflurry/settings-opencode:
+    status: seeded
+  https://opencode.ai/docs/go/:
+    status: seeded
+  https://openrouter.ai/:
+    status: seeded
+https://lesser-raptor.neocities.org/2026/06/04/highs_and_postwar.html:
+  https://archive.is/EaGeI:
+    status: seeded
+  https://clockwisecapital.com/resources/lump-sum-vs-dollar-cost-averaging:
+    status: seeded
+  https://ritholtz.com/2014/03/market-highs-are-not-bad/:
+    status: seeded
+  https://ritholtz.com/2026/06/5-things-i-am-thinking-about/:
+    status: seeded
+https://lesser-raptor.neocities.org/2026/10/04/jellyfish.html:
+  https://www.youtube.com/watch?v=c3-z_mRl13s:
+    status: seeded
+https://lesser-raptor.neocities.org/2026/11/17/oligarchy.html:
+  https://www.csmonitor.com/Perspectives/Essays/2026/1113/Oligarchy-isn-t-a-bug-of-our-political-system.-It-s-a-feature:
+    status: seeded
+https://lesser-raptor.neocities.org/2026/11/23/gold.html:
+  https://www.fisherinvestments.com/en-us/insights/market-commentary/checking-in-on-precious-metals:
+    status: seeded
+https://lesser-raptor.neocities.org/2026/11/23/money_lessons.html:
+  ? https://yourbrainonmoney.substack.com/p/30-things-i-know-about-money-at-30?isFreemail=true&post_id=225104627&publication_id=1911298
+  : status: seeded
+https://lesser-raptor.neocities.org/2026/12/22/bookmarker.html:
+  https://github.com/lesserraptor/bookmarks:
+    status: seeded
+  https://lesserraptor.github.io/bookmarks/:
+    status: seeded
+  https://pinboard.in/:
+    status: seeded
+https://lesser-raptor.neocities.org/2026/12/22/idle_fantasy.html:
+  https://github.com/tristinbaker/IdleFantasy:
+    status: seeded

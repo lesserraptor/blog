@@ -9,8 +9,41 @@ module Webmentions
   TARGET_BATCH_SIZE = 25
   PER_PAGE = 1000
   MAX_CONTENT_LENGTH = 2000
+  ENTRY_COLLECTIONS = %w[links music music_bookmarks bookmarks].freeze
 
   module_function
+
+  def load_site(source = Dir.pwd)
+    require "jekyll"
+
+    config = Jekyll.configuration("source" => source, "quiet" => true)
+    site = Jekyll::Site.new(config)
+    site.read
+    site
+  end
+
+  def site_base(site)
+    base = site.config["url"].to_s.sub(%r{/+\z}, "")
+    baseurl = site.config["baseurl"].to_s.sub(%r{\A/}, "").sub(%r{/+\z}, "")
+    base = "#{base}/#{baseurl}" unless baseurl.empty?
+    raise "Set site url in _config.yml before building page URLs" if base.empty?
+
+    base
+  end
+
+  def post_urls(site)
+    base = site_base(site)
+    site.posts.docs.map { |doc| "#{base}#{doc.url}" }.uniq.sort
+  end
+
+  def entry_urls(site)
+    base = site_base(site)
+    docs = site.posts.docs + ENTRY_COLLECTIONS.flat_map do |label|
+      collection = site.collections[label]
+      collection ? collection.docs : []
+    end
+    docs.map { |doc| "#{base}#{doc.url}" }.uniq.sort
+  end
 
   def fetch_all(targets, api_url: API_URL, batch_size: TARGET_BATCH_SIZE, per_page: PER_PAGE)
     allowed_targets = targets.to_h { |target| [target, true] }

@@ -16,23 +16,12 @@ OptionParser.new do |opts|
   opts.banner = "Usage: bundle exec ruby scripts/fetch_webmentions.rb [options]"
   opts.on("--out PATH", "Output cache file (default: _data/webmentions.yml)") { |value| options[:out] = value }
   opts.on("--api URL", "Webmention.io JF2 endpoint") { |value| options[:api] = value }
-  opts.on("--target URL", "Target page URL (repeatable; default: all post URLs)") { |value| options[:targets] << value }
+  opts.on("--target URL", "Target page URL (repeatable; default: all entry page URLs)") { |value| options[:targets] << value }
   opts.on("--strict", "Exit non-zero if the fetch fails") { options[:strict] = true }
 end.parse!
 
-def post_targets
-  require "jekyll"
-
-  config = Jekyll.configuration("source" => Dir.pwd, "quiet" => true)
-  site = Jekyll::Site.new(config)
-  site.read
-
-  base = site.config["url"].to_s.sub(%r{/+\z}, "")
-  baseurl = site.config["baseurl"].to_s.sub(%r{\A/}, "").sub(%r{/+\z}, "")
-  base = "#{base}/#{baseurl}" unless baseurl.empty?
-  raise "Set site url in _config.yml before fetching webmentions" if base.empty?
-
-  site.posts.docs.map { |doc| "#{base}#{doc.url}" }.uniq.sort
+def entry_targets
+  Webmentions.entry_urls(Webmentions.load_site(Dir.pwd))
 end
 
 def absolute_target(url)
@@ -46,11 +35,11 @@ end
 
 begin
   targets = if options[:targets].empty?
-              post_targets
+              entry_targets
             else
               options[:targets].map { |target| absolute_target(target) }.uniq
             end
-  raise "No post URLs found" if targets.empty?
+  raise "No page URLs found" if targets.empty?
 
   mentions = Webmentions.fetch_all(targets, api_url: options[:api])
   grouped = Webmentions.group_by_target(mentions)
