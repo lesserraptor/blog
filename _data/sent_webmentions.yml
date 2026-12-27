@@ -215,3 +215,17 @@ https://lesser-raptor.neocities.org/2026/12/22/idle_fantasy.html:
 https://lesser-raptor.neocities.org/2026/12/26/links.html:
   https://indieweb.org/:
     status: seeded
+https://lesser-raptor.neocities.org/2026/12/27/blog_as_link_repo.html:
+  https://github.com/lesserraptor/bookmarks:
+    attempted_at: '2026-12-27T19:11:26Z'
+    status: no_endpoint
+  https://indieweb.org/:
+    endpoint: https://webmention.io/indiewebcamp/webmention
+    sent_at: '2026-12-27T19:11:26Z'
+    status: sent
+  https://neocities.org:
+    attempted_at: '2026-12-27T19:11:26Z'
+    status: no_endpoint
+  https://webmention.io/:
+    attempted_at: '2026-12-27T19:11:26Z'
+    status: no_endpoint
