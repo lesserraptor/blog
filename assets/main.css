@@ -339,7 +339,7 @@ hr {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.7rem 0.85rem;
+  gap: 0.7rem 1.3rem;
   justify-content: center;
   max-width: 980px;
 }
