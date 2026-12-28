@@ -4,6 +4,22 @@
     font-display: swap;
 }
 
+@font-face {
+    font-family: "Gelasio";
+    src: url("fonts/Gelasio.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Gelasio";
+    src: url("fonts/Gelasio-Italic.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 400 700;
+    font-display: swap;
+}
+
 /**
  * Theme
  */
@@ -17,6 +33,7 @@
   --soft-line: rgba(140, 59, 0, 0.16);
   --amber-wash: rgba(255, 194, 122, 0.45);
   --sans: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --serif: "Gelasio", Georgia, "Palatino Linotype", Palatino, "Book Antiqua", serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --measure: 720px;
   --space: 1.5rem;
@@ -45,7 +62,7 @@ body {
   color: var(--ink);
   display: flex;
   flex-direction: column;
-  font-family: var(--sans);
+  font-family: var(--serif);
   font-size: 1.125rem;
   font-feature-settings: "kern" 1;
   font-kerning: normal;
