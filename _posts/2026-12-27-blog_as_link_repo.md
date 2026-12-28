@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "using this blog as bookmark repo"
-tags: internet, blog
+tags: internet blog
 ---
 the other day, i posted about my [bookmark app](https://github.com/lesserraptor/bookmarks) i recently created. i've also recently been reading a lot about "the [indie web](https://indieweb.org/)".
 

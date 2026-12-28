@@ -11,9 +11,6 @@ author:
 webmention_endpoint: "https://webmention.io/lesser-raptor.neocities.org/webmention"
 
 collections:
-    tags:
-        output: true
-        permalink: tags/:path/
     links:
         output: true
         permalink: /links/:slug/
