@@ -46,7 +46,7 @@ layout: default
           {% endif %}
         </h3>
         {% if item.summary and item.summary != "" %}
-        {{ item.summary | markdownify | strip_html | normalize_whitespace | truncatewords: 50 }}
+        {{ item.summary | markdownify | normalize_whitespace }}
         {% endif %}
         {% if item.embed and item.embed != "" %}
         <div class="music-embed">{{ item.embed }}</div>

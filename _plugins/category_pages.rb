@@ -87,13 +87,27 @@ module CategoryPages
         next if label == "tags"
 
         collection.docs.each do |doc|
-          entries << build_entry(doc, label)
+          entries << build_entry(site, doc, label)
         end
       end
       entries
     end
 
-    def build_entry(doc, label)
+    def render_liquid(site, doc, content)
+      return content if content.nil? || content.empty?
+      return content unless content.include?("{%") || content.include?("{{")
+
+      payload = site.site_payload
+      payload["page"] = doc.to_liquid
+      info = {
+        registers: { site: site, page: payload["page"] },
+        strict_filters: site.config.dig("liquid", "strict_filters"),
+        strict_variables: site.config.dig("liquid", "strict_variables"),
+      }
+      Jekyll::Renderer.new(site, doc, payload).render_liquid(content, payload, info, doc.path)
+    end
+
+    def build_entry(site, doc, label)
       data = doc.data
       title = data["title"].to_s
       if title.empty? && data["artist"]
@@ -104,7 +118,8 @@ module CategoryPages
                   doc.content.to_s.gsub(%r!<[^>]+>!, " ").gsub(/\s+/, " ").strip
                 elsif label == "links"
                   description = data["description"].to_s.strip
-                  description.empty? ? doc.content.to_s.strip : description
+                  description = doc.content.to_s.strip if description.empty?
+                  render_liquid(site, doc, description)
                 else
                   data["note"].to_s
                 end
