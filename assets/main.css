@@ -339,8 +339,8 @@ hr {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.7rem 1.25rem;
-  justify-content: space-between;
+  gap: 0.7rem 0.85rem;
+  justify-content: flex-start;
   max-width: 980px;
 }
 
@@ -373,7 +373,7 @@ hr {
 }
 
 .site-nav {
-  margin-left: auto;
+  margin-left: 0;
 }
 
 .site-nav .trigger {
