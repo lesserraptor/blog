@@ -723,6 +723,32 @@ hr {
   border-radius: 3px;
 }
 
+.post-content a[href*="/bookmarks/tags/"],
+.post-content a.tag-link {
+  background: var(--amber-wash);
+  border-radius: 3px;
+  color: var(--ink);
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.88em;
+  line-height: 1.35;
+  padding: 0.12em 0.35em;
+  text-decoration: none;
+  text-transform: none;
+}
+
+.post-content a[href*="/bookmarks/tags/"]:visited,
+.post-content a.tag-link:visited {
+  color: var(--ink);
+}
+
+.post-content a[href*="/bookmarks/tags/"]:hover,
+.post-content a.tag-link:hover {
+  background: var(--amber);
+  color: var(--ink);
+  text-decoration: none;
+}
+
 .post-content h2 {
   font-size: 1.5rem;
 }

@@ -23,7 +23,16 @@ layout: default
     <div class="bookmark-note">{{ page.note | markdownify }}</div>
     {% endif %}
     {% if page.tags and page.tags.size > 0 %}
-    <p class="post-meta">tags: {{ page.tags | join: ", " }}</p>
+    <p class="post-meta">tags:
+      {% for tag in page.tags %}
+        {% if tag == "bookmark" %}
+        <a class="tag-link" href="{{ '/bookmarks/' | relative_url }}">{{ tag }}</a>
+        {% else %}
+        {% assign tag_slug = tag | slugify %}
+        <a class="tag-link" href="{{ '/bookmarks/tags/' | append: tag_slug | append: '/' | relative_url }}">{{ tag }}</a>
+        {% endif %}{% unless forloop.last %}, {% endunless %}
+      {% endfor %}
+    </p>
     {% endif %}
   </div>
 

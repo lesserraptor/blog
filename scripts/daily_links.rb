@@ -21,6 +21,10 @@ OptionParser.new do |opts|
   opts.on("--repo URL", "Bookmarks git repo") { |v| options[:repo] = v }
 end.parse!
 
+def tag_slug(tag)
+  tag.to_s.downcase.gsub(/[^a-z0-9]+/, "-").gsub(/\A-+|-+\z/, "")
+end
+
 target_date = Date.iso8601(options[:date])
 
 BookmarksRepo.with_records(source: options[:source], repo: options[:repo]) do |records|
@@ -48,7 +52,13 @@ BookmarksRepo.with_records(source: options[:source], repo: options[:repo]) do |r
     line += "\n  - #{note.gsub(/\n+/, "\n    ")}" unless note.empty?
 
     tags = Array(record["tags"]).map(&:to_s)
-    line += "\n  - tags: #{tags.map { |tag| "`#{tag}`" }.join(', ')}" unless tags.empty?
+    unless tags.empty?
+      tag_links = tags.map do |tag|
+        label = tag.gsub("\\", "\\\\").gsub("[", "\\[").gsub("]", "\\]")
+        "[#{label}](/bookmarks/tags/#{tag_slug(tag)}/)"
+      end
+      line += "\n  - tags: #{tag_links.join(', ')}"
+    end
 
     line
   end
