@@ -755,6 +755,71 @@ hr {
   margin: 1rem 0;
 }
 
+.music-export {
+  background: var(--amber-wash);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  font-family: var(--sans);
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+}
+
+.music-export h2 {
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.65rem;
+  text-transform: uppercase;
+}
+
+.music-export-controls {
+  align-items: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 0.85rem;
+}
+
+.music-export-controls label {
+  color: var(--rust);
+  display: grid;
+  font-size: 0.72rem;
+  gap: 0.25rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.music-export-controls input {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  padding: 0.32rem 0.45rem;
+}
+
+.music-export-controls button {
+  background: var(--rust);
+  border: 1px solid var(--rust);
+  border-radius: 999px;
+  color: var(--paper);
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  padding: 0.4rem 0.75rem;
+}
+
+.music-export-controls button:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+}
+
+.music-export-status {
+  color: var(--rust);
+  font-size: 0.78rem;
+  margin: 0.5rem 0 0;
+  min-height: 1em;
+}
+
 iframe {
   aspect-ratio: 16 / 9;
   height: auto;

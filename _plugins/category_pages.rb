@@ -36,6 +36,7 @@ module CategoryPages
         post_items = sort_entries(post_items, post_sort_by, post_sort_order)
 
         tag_nav = config["tag_nav"] ? build_tag_nav(post_items, config, slug) : []
+        music_export_entries = slug == "music" ? build_music_export_entries(post_entries) : []
         per_page = site.config["paginate"] || 5
         base_url = config["permalink"] || "/#{slug}/"
 
@@ -50,7 +51,8 @@ module CategoryPages
             title: page_number == 1 ? :default : nil,
             permalink: page_url,
             pager: pager,
-            rss_url: config["rss_url"]
+            rss_url: config["rss_url"],
+            music_export_entries: music_export_entries
           )
         end
 
@@ -117,8 +119,26 @@ module CategoryPages
         "summary" => summary,
         "kind" => label == "links" ? "pinned_link" : "post",
         "type" => label,
+        "artist" => data["artist"].to_s,
+        "song" => data["song"].to_s,
         "music_video" => data["music_video"] == true,
       }
+    end
+
+    def build_music_export_entries(entries)
+      entries.select { |entry| %w[music music_bookmarks].include?(entry["type"]) }
+        .sort_by { |entry| [entry["date"] ? entry["date"].to_f : 0.0, entry["title"].to_s.downcase] }
+        .map do |entry|
+          artist = entry["artist"].to_s.strip
+          title = entry["song"].to_s.strip
+          title = entry["title"].to_s.strip if title.empty?
+          title = title.sub(/\A#{Regexp.escape(artist)} - /, "") unless artist.empty?
+          {
+            "title" => title,
+            "artist" => artist,
+            "date" => entry["date"] ? entry["date"].strftime("%Y-%m-%d") : "",
+          }
+        end
     end
 
     def normalize_tags(raw)
@@ -188,7 +208,7 @@ module CategoryPages
   end
 
   class CategoryPage < Jekyll::PageWithoutAFile
-    def initialize(site, config, pinned_tags, pinned_items, post_tags, post_items, tag_nav: [], title: :default, permalink: nil, pager: nil, rss_url: nil)
+    def initialize(site, config, pinned_tags, pinned_items, post_tags, post_items, tag_nav: [], title: :default, permalink: nil, pager: nil, rss_url: nil, music_export_entries: [])
       slug = config["slug"].to_s
       page_name = if permalink
                     permalink.sub(%r{\A/}, "").gsub(%r{/}, "-").gsub(%r{-+\z}, "") + ".html"
@@ -206,6 +226,7 @@ module CategoryPages
         "tag_nav" => tag_nav,
         "pagination" => pager,
         "rss_url" => rss_url,
+        "music_export_entries" => music_export_entries,
         "permalink" => permalink || config["permalink"] || "/#{slug}/",
       }
       if title == :default
