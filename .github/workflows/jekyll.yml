@@ -16,8 +16,9 @@ on:
     types: [bookmarks-updated]
 
   # Daily rebuild + daily links post
+  # Avoid minute 0: GitHub Actions can delay or drop jobs at the start of the hour.
   schedule:
-    - cron: "0 8 * * *"
+    - cron: "17 8 * * *"
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
