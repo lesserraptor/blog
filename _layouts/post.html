@@ -26,6 +26,9 @@ layout: default
   {%- endif -%}
 
   <a class="u-url" href="{{ page.url | absolute_url }}" hidden></a>
+  {% unless page.syndicate_bluesky == false %}
+  <a href="https://brid.gy/publish/bluesky" hidden></a>
+  {% endunless %}
 </article>
 
 {% include webmentions.html %}

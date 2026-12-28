@@ -2,7 +2,12 @@
 # Maintained by scripts/send_webmentions.rb.
 # status: seeded (present before auto-send), sent, no_endpoint, rejected, or failed (retried later)
 ---
+https://lesser-raptor.neocities.org/2025/11/07/hello_world.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
 https://lesser-raptor.neocities.org/2025/11/08/android-tv.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://github.com/yuliskov/SmartTube/releases:
     status: seeded
   https://gitlab.com/flauncher/flauncher:
@@ -10,14 +15,20 @@ https://lesser-raptor.neocities.org/2025/11/08/android-tv.html:
   https://www.xda-developers.com/install-adb-windows-macos-linux/:
     status: seeded
 https://lesser-raptor.neocities.org/2025/11/09/seo_changed_web.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://www.google.com/search?q=bicycle:
     status: seeded
   https://www.google.com/search?q=site%253Aneocities.org+bicycle:
     status: seeded
 https://lesser-raptor.neocities.org/2025/11/12/git_reminder.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://dev.to/taujor/how-to-set-up-ssh-for-github-on-linux-a-step-by-step-guide-1jmh:
     status: seeded
 https://lesser-raptor.neocities.org/2025/11/13/github_neocities.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://github.com/:
     status: seeded
   https://jekyllrb.com/:
@@ -25,14 +36,26 @@ https://lesser-raptor.neocities.org/2025/11/13/github_neocities.html:
   https://neocities.org:
     status: seeded
 https://lesser-raptor.neocities.org/2025/11/14/levels_of_wealth.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://ofdollarsanddata.com/climbing-the-wealth-ladder/:
     status: seeded
   https://www.reddit.com/r/ChubbyFIRE/:
     status: seeded
+https://lesser-raptor.neocities.org/2025/11/15/job_change.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
+https://lesser-raptor.neocities.org/2025/11/16/the_woods.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
 https://lesser-raptor.neocities.org/2025/11/17/movie_realness.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://github.com/yuliskov/smarttube:
     status: seeded
 https://lesser-raptor.neocities.org/2025/11/18/ublock.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://github.com/gorhill/uBlock:
     status: seeded
   https://librewolf.net/:
@@ -40,12 +63,18 @@ https://lesser-raptor.neocities.org/2025/11/18/ublock.html:
   https://www.firefox.com:
     status: seeded
 https://lesser-raptor.neocities.org/2025/11/19/first_jekyll_snag.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://jekyllrb.com/docs/pagination/:
     status: seeded
 https://lesser-raptor.neocities.org/2025/11/25/jekyll_pagination.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://jekyllrb.com/docs/pagination/:
     status: seeded
 https://lesser-raptor.neocities.org/2025/11/26/zwift_wine.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://github.com/netbrain/zwift:
     status: seeded
   https://github.com/netbrain/zwift/issues/188:
@@ -53,6 +82,8 @@ https://lesser-raptor.neocities.org/2025/11/26/zwift_wine.html:
   https://www.zwift.com/:
     status: seeded
 https://lesser-raptor.neocities.org/2025/11/28/mtga_economy.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://mtgazone.com/daily-quests/:
     status: seeded
   https://mtgazone.com/daily-wins/:
@@ -60,6 +91,8 @@ https://lesser-raptor.neocities.org/2025/11/28/mtga_economy.html:
   https://www.reddit.com/user/HamBoneRaces/:
     status: seeded
 https://lesser-raptor.neocities.org/2025/11/29/pi_trouble.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://moodeaudio.org/:
     status: seeded
   https://pi-hole.net/:
@@ -71,9 +104,13 @@ https://lesser-raptor.neocities.org/2025/11/29/pi_trouble.html:
   https://www.weqx.com/:
     status: seeded
 https://lesser-raptor.neocities.org/2025/11/30/pixel_art_generator.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://perchance.org/ai-pixel-art-generator:
     status: seeded
 https://lesser-raptor.neocities.org/2025/12/02/personal_brand.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://www.youtube.com/@Ashlizzlle:
     status: seeded
   https://www.youtube.com/@PrestonYT:
@@ -85,6 +122,8 @@ https://lesser-raptor.neocities.org/2025/12/02/personal_brand.html:
   https://www.youtube.com/@thegoldenkobefamily:
     status: seeded
 https://lesser-raptor.neocities.org/2025/12/03/spirit_of_internet.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://frontporchforum.com/:
     status: seeded
   https://neocities.org/:
@@ -100,15 +139,26 @@ https://lesser-raptor.neocities.org/2025/12/03/spirit_of_internet.html:
   https://www.wikipedia.org/:
     status: seeded
 https://lesser-raptor.neocities.org/2025/12/06/best_alp_time.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://zwiftinsider.com/segment/alpe-du-zwift/:
     status: seeded
 https://lesser-raptor.neocities.org/2025/12/07/nordic_winter_blues.html:
   https://apnews.com/article/be-well-seasonal-affective-disorder-light-therapy-3a80cf76d63d80b4b7d0f84e7b67556a:
     status: seeded
+  https://brid.gy/publish/bluesky:
+    status: seeded
 https://lesser-raptor.neocities.org/2025/12/08/stay_or_go.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://www.youtube.com/watch?v=Om58xSj9bcc:
     status: seeded
+https://lesser-raptor.neocities.org/2025/12/09/the_metagame.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
 https://lesser-raptor.neocities.org/2025/12/10/best_bands.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://www.youtube.com/@PorcupineTreeOfficial:
     status: seeded
   https://www.youtube.com/@TheJellyJam:
@@ -134,38 +184,67 @@ https://lesser-raptor.neocities.org/2025/12/10/best_bands.html:
 https://lesser-raptor.neocities.org/2025/12/11/weqx.html:
   http://crystalout.surfernetwork.com:8001/WEQX_MP3:
     status: seeded
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://stream.surfernetwork.com/cc6a319f460vv:
     status: seeded
   https://www.weqx.com/:
     status: seeded
+https://lesser-raptor.neocities.org/2025/12/12/stranger_things.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
 https://lesser-raptor.neocities.org/2025/12/14/shows_to_watch.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://www.amazon.com/Fallout-Season-1/dp/B0CN4GGGQ2:
     status: seeded
   https://www.netflix.com/title/81144203:
     status: seeded
   https://www.netflix.com/title/81435684:
     status: seeded
+https://lesser-raptor.neocities.org/2025/12/21/agentic_thinking.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
 https://lesser-raptor.neocities.org/2025/12/25/llm_patches_code.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://github.com/AngellusMortis/sxm-player:
     status: seeded
   https://moodeaudio.org/:
     status: seeded
   https://www.weqx.com/:
     status: seeded
+https://lesser-raptor.neocities.org/2026/01/01/embed_metadata_siriusxm_stream.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
+https://lesser-raptor.neocities.org/2026/01/03/best_alp_time.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
 https://lesser-raptor.neocities.org/2026/01/03/stranger_things_finale.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://www.forbes.com/sites/erikkain/2026/01/03/stranger-things-series-finale-crushing-disappointment/:
     status: seeded
 https://lesser-raptor.neocities.org/2026/01/25/music_transcription.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://demucs.danielfrg.com/docs/:
     status: seeded
   https://github.com/spotify/basic-pitch:
     status: seeded
 https://lesser-raptor.neocities.org/2026/04/26/railroads_are_biggest.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://theonion.com/july-21-1969-1819587599/:
     status: seeded
   https://x.com/paulg/status/2045120274551423142/photo/1:
     status: seeded
+https://lesser-raptor.neocities.org/2026/04/30/claude_costs.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
 https://lesser-raptor.neocities.org/2026/05/01/opencode.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://opencode.ai/:
     status: seeded
   https://opencode.ai/docs/go/:
@@ -174,6 +253,8 @@ https://lesser-raptor.neocities.org/2026/05/01/opencode.html:
     status: seeded
 https://lesser-raptor.neocities.org/2026/05/16/opencode_redux.html:
   https://api.arcade.academy/en/stable/:
+    status: seeded
+  https://brid.gy/publish/bluesky:
     status: seeded
   https://github.com/fmflurry/settings-opencode:
     status: seeded
@@ -184,6 +265,8 @@ https://lesser-raptor.neocities.org/2026/05/16/opencode_redux.html:
 https://lesser-raptor.neocities.org/2026/06/04/highs_and_postwar.html:
   https://archive.is/EaGeI:
     status: seeded
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://clockwisecapital.com/resources/lump-sum-vs-dollar-cost-averaging:
     status: seeded
   https://ritholtz.com/2014/03/market-highs-are-not-bad/:
@@ -191,18 +274,31 @@ https://lesser-raptor.neocities.org/2026/06/04/highs_and_postwar.html:
   https://ritholtz.com/2026/06/5-things-i-am-thinking-about/:
     status: seeded
 https://lesser-raptor.neocities.org/2026/10/04/jellyfish.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://www.youtube.com/watch?v=c3-z_mRl13s:
     status: seeded
+https://lesser-raptor.neocities.org/2026/10/05/firefox.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
 https://lesser-raptor.neocities.org/2026/11/17/oligarchy.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://www.csmonitor.com/Perspectives/Essays/2026/1113/Oligarchy-isn-t-a-bug-of-our-political-system.-It-s-a-feature:
     status: seeded
 https://lesser-raptor.neocities.org/2026/11/23/gold.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://www.fisherinvestments.com/en-us/insights/market-commentary/checking-in-on-precious-metals:
     status: seeded
 https://lesser-raptor.neocities.org/2026/11/23/money_lessons.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   ? https://yourbrainonmoney.substack.com/p/30-things-i-know-about-money-at-30?isFreemail=true&post_id=225104627&publication_id=1911298
   : status: seeded
 https://lesser-raptor.neocities.org/2026/12/22/bookmarker.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://github.com/lesserraptor/bookmarks:
     status: seeded
   https://lesserraptor.github.io/bookmarks/:
@@ -210,12 +306,18 @@ https://lesser-raptor.neocities.org/2026/12/22/bookmarker.html:
   https://pinboard.in/:
     status: seeded
 https://lesser-raptor.neocities.org/2026/12/22/idle_fantasy.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://github.com/tristinbaker/IdleFantasy:
     status: seeded
 https://lesser-raptor.neocities.org/2026/12/26/links.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://indieweb.org/:
     status: seeded
 https://lesser-raptor.neocities.org/2026/12/27/blog_as_link_repo.html:
+  https://brid.gy/publish/bluesky:
+    status: seeded
   https://github.com/lesserraptor/bookmarks:
     attempted_at: '2026-12-27T19:11:26Z'
     status: no_endpoint
