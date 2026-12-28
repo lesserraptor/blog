@@ -1,0 +1,6 @@
+{%- assign divider_variant = include.variant | default: "01" -%}
+{%- assign divider_color = include.color | default: "8c3b00" -%}
+{%- assign divider_src = "/assets/dividers/divider_" | append: divider_variant | append: "_fill_" | append: divider_color | append: ".png" -%}
+<div class="divider" aria-hidden="true">
+  <img src="{{ divider_src | relative_url }}" alt="">
+</div>

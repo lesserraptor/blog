@@ -1,11 +1,48 @@
-{% if page.pagination and page.pagination.total_pages > 1 %}
-<div class="pagination" align="center">
-  {% if page.pagination.previous_page_path %}
-  [<a href="{{ page.pagination.previous_page_path | relative_url }}" class="previous">Previous</a>]
-  {% endif %}
-  <span class="page_number">Page: {{ page.pagination.page }} of {{ page.pagination.total_pages }}</span>
-  {% if page.pagination.next_page_path %}
-  [<a href="{{ page.pagination.next_page_path | relative_url }}" class="next">Next</a>]
-  {% endif %}
-</div>
+{% if include.pager %}
+  {% assign pager = include.pager %}
+{% else %}
+  {% assign pager = page.pagination %}
+{% endif %}
+{% if pager and pager.total_pages > 1 %}
+{% assign current = pager.page | plus: 0 %}
+{% assign total = pager.total_pages | plus: 0 %}
+{% assign page_items = current | pagination_pages: total %}
+{% if pager.base_url %}
+  {% assign first_url = pager.base_url %}
+{% else %}
+  {% assign first_url = "/" %}
+{% endif %}
+<nav class="pagination" aria-label="Pagination">
+  <div class="pagination-pages">
+    {% if current > 1 %}
+    <a href="{{ pager.previous_page_path | relative_url }}" class="pagination-link pagination-arrow" aria-label="Previous page">‹</a>
+    {% endif %}
+
+    {% for item in page_items %}
+      {% if item == "ellipsis" %}
+      <span class="pagination-ellipsis" aria-hidden="true">…</span>
+      {% else %}
+        {% assign n = item | plus: 0 %}
+        {% if n == 1 %}
+          {% assign item_url = first_url %}
+        {% elsif pager.base_url %}
+          {% assign item_url = pager.base_url | append: "page" | append: item | append: "/" %}
+        {% else %}
+          {% assign item_url = site.paginate_path | replace: ":num", item %}
+        {% endif %}
+        {% if n == current %}
+        <span class="pagination-link pagination-current" aria-current="page">{{ n }}</span>
+        {% else %}
+        <a href="{{ item_url | relative_url }}" class="pagination-link">{{ n }}</a>
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+
+    {% if current < total %}
+    <a href="{{ pager.next_page_path | relative_url }}" class="pagination-link pagination-arrow" aria-label="Next page">›</a>
+    {% endif %}
+  </div>
+
+  <span class="pagination-summary">Page {{ current }} of {{ total }}</span>
+</nav>
 {% endif %}

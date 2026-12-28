@@ -4,7 +4,8 @@ layout: default
 
 <div>
 <h1>Articles tagged with "{{ page.tag-name }}"</h1>
-<ul style='padding-top: 16px;' class="post-list">
+{% include divider.html variant="01" %}
+<ul class="post-list">
 
 {% assign tagged_entries = page.tagged_entries %}
 {% for entry in tagged_entries %}
@@ -20,7 +21,7 @@ layout: default
         <p class="category-external-link"><a href="{{ entry.link | escape }}">{{ entry.link | escape }}</a></p>
         {% endif %}
         {% if entry.summary and entry.summary != "" %}
-        {{ entry.summary | strip_html | truncatewords: 50 }}
+        {{ entry.summary | markdownify | strip_html | normalize_whitespace | truncatewords: 50 }}
         {% endif %}
     </li>
 {% endfor %}

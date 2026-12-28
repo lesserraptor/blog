@@ -1,12 +1,17 @@
 <footer class="site-footer">
   <div class="wrapper h-card">
-    <a class="p-name u-url" href="{{ "/" | absolute_url }}">{{ site.author.name | escape }}</a>
-    {% if site.author.profiles and site.author.profiles.size > 0 %}
-    <ul class="author-profiles">
-      {% for profile in site.author.profiles %}
-      <li><a class="u-url" rel="me" href="{{ profile.url | escape }}">{{ profile.label | escape }}</a></li>
-      {% endfor %}
-    </ul>
-    {% endif %}
+    <div class="footer-dino" aria-hidden="true">
+      <img src="{{ '/assets/dinosaurs/dino_18_fill_ffc27a_outline.png' | relative_url }}" alt="">
+    </div>
+    <div class="footer-identity">
+      <a class="p-name u-url" href="{{ "/" | absolute_url }}">{{ site.author.name | escape }}</a>
+      {% if site.author.profiles and site.author.profiles.size > 0 %}
+      <ul class="author-profiles">
+        {% for profile in site.author.profiles %}
+        <li><a class="u-url" rel="me" href="{{ profile.url | escape }}">{{ profile.label | escape }}</a></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
   </div>
 </footer>

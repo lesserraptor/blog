@@ -2,48 +2,37 @@
 layout: default
 title: home
 ---
-<div class="links_collection">
-    <div id="links">
-        {% include category_nav.html %}
-        <p>tags:</p>
-        <ul>
-            {% for tag in site.data.tag_list %}
-                <li><a href="{{ tag.url | relative_url }}">{{ tag.name }} ({{ tag.count }})</a></li>
-            {% endfor %}
-        </ul>
-    </div>
-</div>
+<div class="home-layout">
+  <div class="home">
 
-<div class="home">
+    {%- if paginator.total_posts > 0 -%}
+    <ul class="post-list">
+      {% for post in paginator.posts %}
+      <li>
+          {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
+          <span class="post-meta">{{ post.date | date: date_format }}</span>
+          <h3>
+              <a class="post-link" href="{{ post.url }}">{{ post.title }}</a>
+          </h3>
+          {{ post.content | strip_html | truncatewords: 50 }}
+      </li>
+      {%- endfor -%}
+    </ul>
 
-  {%- if paginator.total_posts > 0 -%}
-  <ul class="post-list">
-    {% for post in paginator.posts %}
-    <li>
-        {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
-        <span class="post-meta">{{ post.date | date: date_format }}</span>
-        <h3>
-            <a class="post-link" href="{{ post.url }}">{{ post.title }}</a>
-        </h3>
-        {{ post.content | strip_html | truncatewords: 50 }}
-    </li>
-    {%- endfor -%}
-  </ul>
-
-<!-- Pagination links -->
-<div class="pagination" align="center">
-  {% if paginator.previous_page %}
-    [<a href="{{ paginator.previous_page_path }}" class="previous">Previous</a>]
-  {% endif %}
-  <span class="page_number ">
-    Page: {{ paginator.page }} of {{ paginator.total_pages }}
-  </span>
-  {% if paginator.next_page %}
-    [<a href="{{ paginator.next_page_path }}" class="next">Next</a>]
-  {% endif %}
-</div>
+  <!-- Pagination links -->
+  {% include pagination.html pager=paginator %}
 
 
-  <p class="rss-subscribe">subscribe <a href="{{ "/feed.xml" | relative_url }}">via Atom</a></p>
-  {%- endif -%}
+    <p class="rss-subscribe">subscribe <a href="{{ "/feed.xml" | relative_url }}">via Atom</a></p>
+    {%- endif -%}
+  </div>
+
+  <aside class="tag-sidebar" aria-label="Tags">
+    <p>tags:</p>
+    <ul>
+      {% for tag in site.data.tag_list %}
+      <li><a href="{{ tag.url | relative_url }}">{{ tag.name }} ({{ tag.count }})</a></li>
+      {% endfor %}
+    </ul>
+  </aside>
 </div>
