@@ -12,6 +12,9 @@ layout: default
     {% if page.link and page.link != "" %}
     <p><a href="{{ page.link | escape }}">{{ page.link | escape }}</a></p>
     {% endif %}
+    {% if page.description and page.description != "" %}
+    <div class="bookmark-note">{{ page.description | markdownify }}</div>
+    {% endif %}
     {% if page.tags and page.tags.size > 0 %}
     <p class="post-meta">tags: {{ page.tags | join: ", " }}</p>
     {% endif %}

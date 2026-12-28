@@ -393,6 +393,56 @@ hr {
   text-decoration: none;
 }
 
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-dropdown > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.nav-dropdown > summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-dropdown > summary::after {
+  content: "▾";
+  font-size: 0.7em;
+  margin-left: 0.3em;
+}
+
+.nav-dropdown[open] > summary::after {
+  content: "▴";
+}
+
+.nav-dropdown-menu {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  box-shadow: 0 0.4rem 1rem rgba(42, 26, 18, 0.12);
+  display: grid;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0.45rem 0 0;
+  min-width: 10rem;
+  padding: 0.5rem;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 20;
+}
+
+.nav-dropdown-menu li {
+  margin: 0;
+}
+
+.nav-dropdown-menu .page-link {
+  display: block;
+  text-align: left;
+  white-space: nowrap;
+}
+
 /**
  * Homepage / category navigation
  */

@@ -12,8 +12,7 @@ webmention_endpoint: "https://webmention.io/lesser-raptor.neocities.org/webmenti
 
 collections:
     links:
-        output: true
-        permalink: /links/:slug/
+        output: false
     music:
         output: true
         permalink: /music/:slug/

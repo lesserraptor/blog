@@ -100,6 +100,9 @@ module CategoryPages
 
       summary = if label == "posts"
                   doc.content.to_s.gsub(%r!<[^>]+>!, " ").gsub(/\s+/, " ").strip
+                elsif label == "links"
+                  description = data["description"].to_s.strip
+                  description.empty? ? doc.content.to_s.strip : description
                 else
                   data["note"].to_s
                 end

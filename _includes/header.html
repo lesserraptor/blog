@@ -6,26 +6,23 @@
                 <img src="{{ '/assets/dinosaurs/dino_01_fill_8c3b00_outline.png' | relative_url }}" alt="" aria-hidden="true">
                 <span>{{ site.title | escape }}</span>
             </a>
-            {%- assign default_paths = site.pages | map: "path" -%}
-            {%- assign page_paths = site.header_pages | default: default_paths -%}
-            {%- assign home_count = 0 -%}
-
-            {%- if page_paths -%}
             <nav class="site-nav">
                 <div class="trigger">
-                {%- for path in page_paths -%}
-                {%- assign my_page = site.pages | where: "path", path | first -%}
-                {%- if my_page.title -%}
-                  {%- if my_page.title != "home" or my_page.title == 'home' and home_count == 0 -%}
-                    <a class="page-link" href="{{ my_page.url | relative_url }}">{{ my_page.title | escape }}</a>
-                  {%- endif -%}
-                  {%- if my_page.title == "home" -%}
-                    {%- assign home_count = 1 -%}
-                  {%- endif -%}
-                {%- endif -%}
-                {%- endfor -%}
+                    <a class="page-link" href="{{ '/about/' | relative_url }}">about</a>
+                    <a class="page-link" href="{{ '/bookmarks/' | relative_url }}">bookmarks</a>
+                    <details class="nav-dropdown">
+                        <summary class="page-link nav-dropdown-toggle">links</summary>
+                        <ul class="nav-dropdown-menu">
+                            {%- for category in site.data.category_pages -%}
+                            {%- unless category.slug == "bookmarks" -%}
+                            <li>
+                                <a class="page-link" href="{{ '/' | append: category.slug | append: '/' | relative_url }}">{{ category.title | escape }}</a>
+                            </li>
+                            {%- endunless -%}
+                            {%- endfor -%}
+                        </ul>
+                    </details>
                 </div>
             </nav>
-            {%- endif -%}
         </div>
     </header>
