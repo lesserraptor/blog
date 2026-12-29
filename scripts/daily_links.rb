@@ -25,6 +25,18 @@ def tag_slug(tag)
   tag.to_s.downcase.gsub(/[^a-z0-9]+/, "-").gsub(/\A-+|-+\z/, "")
 end
 
+def escape_link_text(text)
+  text.to_s
+      .gsub("\\", "\\\\")
+      .gsub("[", "\\[")
+      .gsub("]", "\\]")
+      .gsub("|", "\\|")
+end
+
+def escape_table_pipe(text)
+  text.to_s.gsub("|", "\\|")
+end
+
 target_date = Date.iso8601(options[:date])
 
 BookmarksRepo.with_records(source: options[:source], repo: options[:repo]) do |records|
@@ -41,20 +53,17 @@ BookmarksRepo.with_records(source: options[:source], repo: options[:repo]) do |r
   filename = File.join(options[:posts_dir], "#{target_date.iso8601}-links.md")
 
   lines = day_records.map do |record|
-    title = record.fetch("title").to_s
-                         .gsub("\\", "\\\\")
-                         .gsub("[", "\\[")
-                         .gsub("]", "\\]")
-    url = record.fetch("url")
+    title = escape_link_text(record.fetch("title"))
+    url = record.fetch("url").to_s.gsub("|", "%7C")
     line = "- [#{title}](<#{url}>)"
 
-    note = record["note"].to_s.strip
+    note = escape_table_pipe(record["note"].to_s.strip)
     line += "\n  - #{note.gsub(/\n+/, "\n    ")}" unless note.empty?
 
     tags = Array(record["tags"]).map(&:to_s)
     unless tags.empty?
       tag_links = tags.map do |tag|
-        label = tag.gsub("\\", "\\\\").gsub("[", "\\[").gsub("]", "\\]")
+        label = escape_link_text(tag)
         "[#{label}](/bookmarks/tags/#{tag_slug(tag)}/)"
       end
       line += "\n  - tags: #{tag_links.join(', ')}"
