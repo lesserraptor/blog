@@ -716,6 +716,25 @@ hr {
   text-underline-offset: 0.18em;
 }
 
+.pinned-link {
+  color: var(--rust);
+  text-decoration: underline;
+  text-decoration-color: rgba(140, 59, 0, 0.4);
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.18em;
+}
+
+.pinned-link:visited {
+  color: var(--rust);
+}
+
+.pinned-link:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 0.2em;
+}
+
 /**
  * Single entries
  */
