@@ -9,7 +9,6 @@ module Webmentions
   TARGET_BATCH_SIZE = 25
   PER_PAGE = 1000
   MAX_CONTENT_LENGTH = 2000
-  ENTRY_COLLECTIONS = %w[links music music_bookmarks bookmarks].freeze
 
   module_function
 
@@ -37,12 +36,7 @@ module Webmentions
   end
 
   def entry_urls(site)
-    base = site_base(site)
-    docs = site.posts.docs + ENTRY_COLLECTIONS.flat_map do |label|
-      collection = site.collections[label]
-      collection ? collection.docs : []
-    end
-    docs.map { |doc| "#{base}#{doc.url}" }.uniq.sort
+    post_urls(site)
   end
 
   def fetch_all(targets, api_url: API_URL, batch_size: TARGET_BATCH_SIZE, per_page: PER_PAGE)
