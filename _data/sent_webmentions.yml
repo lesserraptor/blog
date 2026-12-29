@@ -351,3 +351,21 @@ https://lesser-raptor.neocities.org/2026/12/27/links.html:
   https://www.youtube.com/watch?v=ZUfAUd3StjM&list=RDZUfAUd3StjM&start_radio=1:
     attempted_at: '2026-12-28T13:55:26Z'
     status: no_endpoint
+https://lesser-raptor.neocities.org/2026/12/28/links.html:
+  https://brid.gy/publish/bluesky:
+    endpoint: https://brid.gy/publish/webmention
+    sent_at: '2026-12-29T15:35:29Z'
+    status: sent
+  https://www.404media.co/meta-has-created-a-circular-dead-internet-of-ai-advertising-hell/?ref=weekly-roundup-newsletter:
+    endpoint: https://www.404media.co/webmentions/receive/
+    sent_at: '2026-12-29T15:35:29Z'
+    status: sent
+  https://www.wellplated.com/slow-cooker-chicken-cacciatore/:
+    attempted_at: '2026-12-29T15:35:29Z'
+    status: no_endpoint
+  https://www.youtube.com/watch?v=6oWBxkuBNiU&list=RD6oWBxkuBNiU&start_radio=1:
+    attempted_at: '2026-12-29T15:35:29Z'
+    status: no_endpoint
+  https://www.youtube.com/watch?v=mh4AQkw4Jjc:
+    attempted_at: '2026-12-29T15:35:29Z'
+    status: no_endpoint
