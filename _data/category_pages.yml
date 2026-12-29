@@ -29,6 +29,13 @@
   sort_by: title
   sort_order: asc
 
+- title: blogroll
+  slug: blogroll
+  pinned_tags: [blogroll]
+  post_tags: [blogroll]
+  sort_by: title
+  sort_order: asc
+
 - title: bookmarks
   slug: bookmarks
   post_tags: [bookmark]
