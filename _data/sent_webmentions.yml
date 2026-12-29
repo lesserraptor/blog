@@ -369,3 +369,11 @@ https://lesser-raptor.neocities.org/2026/12/28/links.html:
   https://www.youtube.com/watch?v=mh4AQkw4Jjc:
     attempted_at: '2026-12-29T15:35:29Z'
     status: no_endpoint
+https://lesser-raptor.neocities.org/2026/12/29/software_development.html:
+  https://brid.gy/publish/bluesky:
+    endpoint: https://brid.gy/publish/webmention
+    sent_at: '2026-12-29T16:18:33Z'
+    status: sent
+  https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era:
+    attempted_at: '2026-12-29T16:18:33Z'
+    status: no_endpoint
