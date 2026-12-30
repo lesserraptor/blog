@@ -369,6 +369,40 @@ https://lesser-raptor.neocities.org/2026/12/28/links.html:
   https://www.youtube.com/watch?v=mh4AQkw4Jjc:
     attempted_at: '2026-12-29T15:35:29Z'
     status: no_endpoint
+https://lesser-raptor.neocities.org/2026/12/29/links.html:
+  https://brid.gy/publish/bluesky:
+    endpoint: https://brid.gy/publish/webmention
+    sent_at: '2026-12-30T16:02:15Z'
+    status: sent
+  https://calculatedrisk.substack.com/p/case-shiller-national-house-price-2c6:
+    attempted_at: '2026-12-30T16:02:15Z'
+    error: Target returned HTTP 403
+    status: no_endpoint
+  https://paulkrugman.substack.com/p/war-as-a-form-of-self-medication:
+    attempted_at: '2026-12-30T16:02:15Z'
+    error: Target returned HTTP 403
+    status: no_endpoint
+  https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era:
+    attempted_at: '2026-12-30T16:02:15Z'
+    status: no_endpoint
+  https://www.nakedcapitalism.com/2026/12/is-ai-making-cash-king-again.html:
+    attempted_at: '2026-12-30T16:02:15Z'
+    status: no_endpoint
+  https://www.youtube.com/watch?v=1gTjRKvr41M:
+    attempted_at: '2026-12-30T16:02:15Z'
+    status: no_endpoint
+  https://www.youtube.com/watch?v=53b6Rk2akrk:
+    attempted_at: '2026-12-30T16:02:15Z'
+    status: no_endpoint
+  https://www.youtube.com/watch?v=FOW_dGtupGo&t=2:
+    attempted_at: '2026-12-30T16:02:15Z'
+    status: no_endpoint
+  https://www.youtube.com/watch?v=FxGWeS8lSFc:
+    attempted_at: '2026-12-30T16:02:15Z'
+    status: no_endpoint
+  https://www.youtube.com/watch?v=XSvTEA78ptE:
+    attempted_at: '2026-12-30T16:02:15Z'
+    status: no_endpoint
 https://lesser-raptor.neocities.org/2026/12/29/software_development.html:
   https://brid.gy/publish/bluesky:
     endpoint: https://brid.gy/publish/webmention
