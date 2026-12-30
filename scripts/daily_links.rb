@@ -52,7 +52,8 @@ def existing_post_dates(posts_dir)
   end
 end
 
-yesterday = Time.now.utc.to_date - 1
+now = Time.now.utc
+yesterday = now.to_date - 1
 target_dates =
   if options[:date]
     [Date.iso8601(options[:date])]
@@ -74,7 +75,7 @@ BookmarksRepo.with_records(source: options[:source], repo: options[:repo]) do |r
 
   FileUtils.mkdir_p(options[:posts_dir])
 
-  target_dates.each do |target_date|
+  target_dates.each_with_index do |target_date, index|
     filename = File.join(options[:posts_dir], "#{target_date.iso8601}-links.md")
     if File.exist?(filename) && !options[:force]
       puts "Skipping #{filename} (already exists)"
@@ -107,10 +108,15 @@ BookmarksRepo.with_records(source: options[:source], repo: options[:repo]) do |r
       line
     end
 
+    # Timestamp the post when it is generated so the site orders it by posting
+    # time. Keep the URL tied to the date being summarized. Backfilled posts
+    # get timestamps one second apart, preserving the order of their dates.
+    post_time = now - (target_dates.length - 1 - index)
     front_matter = {
       "layout" => "post",
       "title" => "links for #{target_date.iso8601}",
-      "date" => target_date.iso8601,
+      "date" => post_time.iso8601,
+      "permalink" => "/#{target_date.strftime("%Y/%m/%d")}/links.html",
       "tags" => ["links"],
     }
 
