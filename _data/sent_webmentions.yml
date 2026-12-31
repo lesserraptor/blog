@@ -411,6 +411,17 @@ https://lesser-raptor.neocities.org/2026/12/29/software_development.html:
   https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era:
     attempted_at: '2026-12-29T16:18:33Z'
     status: no_endpoint
+https://lesser-raptor.neocities.org/2026/12/30/ceiling.html:
+  https://brid.gy/publish/bluesky:
+    endpoint: https://brid.gy/publish/webmention
+    sent_at: '2026-12-31T03:44:51Z'
+    status: sent
+  https://bsky.app/profile/matthewdownhour.bsky.social/post/3n5tajk4ngs2c:
+    attempted_at: '2026-12-31T03:44:51Z'
+    status: no_endpoint
+  https://mathbabe.org/2026/12/29/the-real-ai-business-model-cyber-security-costs/:
+    attempted_at: '2026-12-31T03:44:51Z'
+    status: no_endpoint
 https://lesser-raptor.neocities.org/2026/12/30/links.html:
   https://brid.gy/publish/bluesky:
     endpoint: https://brid.gy/publish/webmention
