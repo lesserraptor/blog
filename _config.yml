@@ -1,5 +1,6 @@
 url: "https://lesser-raptor.neocities.org" # the base hostname & protocol for your site
 baseurl: "" # the subpath of your site, e.g. /blog
+timezone: America/New_York
 title: "lesserraptor" # the name of your site, e.g. ACME Corp.
 author:
     name: lesserraptor
