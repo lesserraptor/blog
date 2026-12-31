@@ -411,3 +411,20 @@ https://lesser-raptor.neocities.org/2026/12/29/software_development.html:
   https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era:
     attempted_at: '2026-12-29T16:18:33Z'
     status: no_endpoint
+https://lesser-raptor.neocities.org/2026/12/30/links.html:
+  https://brid.gy/publish/bluesky:
+    endpoint: https://brid.gy/publish/webmention
+    sent_at: '2026-12-31T01:55:23Z'
+    status: sent
+  https://www.youtube.com/watch?v=PvPFycUdL7A:
+    attempted_at: '2026-12-31T01:55:23Z'
+    status: no_endpoint
+  https://www.youtube.com/watch?v=SbhLnENhBlg:
+    attempted_at: '2026-12-31T01:55:23Z'
+    status: no_endpoint
+  https://www.youtube.com/watch?v=iV2F53tXusk:
+    attempted_at: '2026-12-31T01:55:23Z'
+    status: no_endpoint
+  https://www.youtube.com/watch?v=k2WcOdz96ko:
+    attempted_at: '2026-12-31T01:55:23Z'
+    status: no_endpoint
