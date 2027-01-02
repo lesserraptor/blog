@@ -15,8 +15,8 @@ on:
   repository_dispatch:
     types: [bookmarks-updated]
 
-  # Daily rebuild fallback. Daily links are also generated/caught up on pushes
-  # and bookmark dispatches, because GitHub's scheduled runs can be badly delayed.
+  # Daily rebuild and daily links post. Only schedule/manual runs aggregate links;
+  # normal post pushes just rebuild and deploy the site.
   # Avoid minute 0: GitHub Actions can delay or drop jobs at the start of the hour.
   schedule:
     - cron: "17 8 * * *"
@@ -56,8 +56,10 @@ jobs:
       - name: Sync bookmarks
         run: ruby scripts/sync_bookmarks.rb
       - name: Generate daily links post
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: ruby scripts/daily_links.rb
       - name: Commit daily links post
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
           if [ -n "$(git status --porcelain _posts)" ]; then
             git config user.name "github-actions[bot]"
