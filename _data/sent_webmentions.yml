@@ -444,3 +444,22 @@ https://lesser-raptor.neocities.org/2026/12/31/bluesky.html:
     endpoint: https://brid.gy/publish/webmention
     sent_at: '2026-12-31T21:56:59Z'
     status: sent
+https://lesser-raptor.neocities.org/2027/01/01/links.html:
+  https://behaviouralinvestment.com/2027/01/01/make-2027-a-year-of-being-human/:
+    attempted_at: '2027-01-02T02:13:55Z'
+    status: no_endpoint
+  https://brid.gy/publish/bluesky:
+    endpoint: https://brid.gy/publish/webmention
+    sent_at: '2027-01-02T02:13:55Z'
+    status: sent
+  https://www.consumerreports.org/electronics/privacy/how-to-turn-off-smart-tv-snooping-features-a4840102036/:
+    attempted_at: '2027-01-02T02:13:55Z'
+    status: no_endpoint
+  https://www.vox.com/future-perfect/515589/good-news-2026-america-infrastructure-wildlife-crossing-clean-energy:
+    attempted_at: '2027-01-02T02:13:55Z'
+    status: no_endpoint
+https://lesser-raptor.neocities.org/2027/01/01/melodic_soloing.html:
+  https://brid.gy/publish/bluesky:
+    endpoint: https://brid.gy/publish/webmention
+    sent_at: '2027-01-02T02:13:55Z'
+    status: sent
